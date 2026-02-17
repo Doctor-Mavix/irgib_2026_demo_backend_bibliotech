@@ -5,38 +5,35 @@
 const Joi = require("@hapi/joi");
 module.exports = class BookLoanValidations {
 
-  constructor() {
+    constructor() {
 
-  }
-  /**
-   * CreateValidation 
-   */
-  static CreateValidation(data) {
-    const validationSchema = {
-      book: Joi.string().pattern(/^[0-9a-fA-F]{24}$/).allow('').allow(null),
-      customer: Joi.string().pattern(/^[0-9a-fA-F]{24}$/).allow('').allow(null),
-      returnDate: Joi.date().allow('').allow(null),
+        }
+        /**
+         * CreateValidation 
+         */
+    static CreateValidation(data) {
+            const validationSchema = {
+                book: Joi.string().pattern(/^[0-9a-fA-F]{24}$/).allow('').allow(null),
+                customer: Joi.string().pattern(/^[0-9a-fA-F]{24}$/).allow('').allow(null),
+            }
+
+
+            const schema = Joi.object(validationSchema);
+
+            return schema.validate(data);
+        }
+        /**
+         * UpdateValidation 
+         */
+    static UpdateValidation(data) {
+        const validationSchema = {
+            returnDate: Joi.date().required(),
+        }
+
+
+        const schema = Joi.object(validationSchema);
+
+        return schema.validate(data);
     }
-
-
-    const schema = Joi.object(validationSchema);
-
-    return schema.validate(data);
-  }
-  /**
-   * UpdateValidation 
-   */
-  static UpdateValidation(data) {
-    const validationSchema = {
-      book: Joi.string().pattern(/^[0-9a-fA-F]{24}$/).allow('').allow(null),
-      customer: Joi.string().pattern(/^[0-9a-fA-F]{24}$/).allow('').allow(null),
-      returnDate: Joi.date().allow('').allow(null),
-    }
-
-
-    const schema = Joi.object(validationSchema);
-
-    return schema.validate(data);
-  }
 
 }
