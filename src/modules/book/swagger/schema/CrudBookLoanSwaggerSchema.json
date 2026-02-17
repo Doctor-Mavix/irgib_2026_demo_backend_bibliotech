@@ -1,0 +1,206 @@
+{
+  "BookLoan": {
+    "type": "object",
+    "properties": {
+      "_id": {
+        "type": "string",
+        "example": "69948e2ea4ede8b163226709",
+        "description": "Unique identifier for the bookloan"
+      },
+      "createdAt": {
+        "type": "string",
+        "example": "2025-08-23T03:27:58.140Z",
+        "description": "Timestamp when the bookloan was created"
+      },
+      "updatedAt": {
+        "type": "string",
+        "example": "2025-03-14T04:25:44.916Z",
+        "description": "Timestamp when the bookloan was last updated"
+      },
+      "admin": {
+        "type": "string",
+        "example": "69948e2ea4ede8b16322670a",
+        "description": "Admin of BookLoan"
+      },
+      "book": {
+        "type": "string",
+        "example": "69948e2ea4ede8b16322670b",
+        "description": "Book of BookLoan"
+      },
+      "customer": {
+        "type": "string",
+        "example": "69948e2ea4ede8b16322670c",
+        "description": "Customer of BookLoan"
+      },
+      "returnDate": {
+        "type": "string",
+        "example": "2025-02-25T21:56:45.973Z",
+        "description": "ReturnDate of BookLoan"
+      }
+    },
+    "required": []
+  },
+  "CreateBookLoanPayload": {
+    "type": "object",
+    "properties": {
+      "book": {
+        "type": "string",
+        "example": "69948e2ea4ede8b16322670f",
+        "description": "Book of BookLoan"
+      },
+      "customer": {
+        "type": "string",
+        "example": "69948e2ea4ede8b163226710",
+        "description": "Customer of BookLoan"
+      },
+      "returnDate": {
+        "type": "string",
+        "example": "2026-01-06T23:03:51.342Z",
+        "description": "ReturnDate of BookLoan"
+      }
+    },
+    "required": []
+  },
+  "UpdateBookLoanPayload": {
+    "type": "object",
+    "properties": {
+      "book": {
+        "type": "string",
+        "example": "69948e2ea4ede8b163226713",
+        "description": "Book of BookLoan"
+      },
+      "customer": {
+        "type": "string",
+        "example": "69948e2ea4ede8b163226714",
+        "description": "Customer of BookLoan"
+      },
+      "returnDate": {
+        "type": "string",
+        "example": "2025-06-30T05:47:36.939Z",
+        "description": "ReturnDate of BookLoan"
+      }
+    },
+    "required": []
+  },
+  "BookLoanPaginationResponse": {
+    "type": "object",
+    "properties": {
+      "page": {
+        "type": "integer",
+        "example": 1,
+        "description": "Current page number"
+      },
+      "totalPages": {
+        "type": "integer",
+        "example": 10,
+        "description": "Total number of pages"
+      },
+      "totalItems": {
+        "type": "integer",
+        "example": 100,
+        "description": "Total number of items"
+      },
+      "perPage": {
+        "type": "integer",
+        "example": 10,
+        "description": "Items per page"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/BookLoan"
+        },
+        "description": "Array of results for the current page"
+      }
+    }
+  },
+  "CreateBookLoanResponse": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/BookLoan"
+      },
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the create operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "BookLoan created successfully",
+        "description": "Creation success message"
+      }
+    }
+  },
+  "UpdateBookLoanResponse": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/BookLoan"
+      },
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the update operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "BookLoan updated successfully",
+        "description": "Update success message"
+      }
+    }
+  },
+  "DeleteBookLoanResponse": {
+    "type": "object",
+    "properties": {
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the delete operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "BookLoan deleted successfully",
+        "description": "Deletion success message"
+      }
+    }
+  },
+  "FindBookLoanResponse": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/BookLoan"
+      },
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the find operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "BookLoan retrieved successfully",
+        "description": "Retrieval success message"
+      }
+    }
+  },
+  "BookLoanErrorResponse": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": "string",
+        "example": "An error occurred",
+        "description": "Error message"
+      },
+      "code": {
+        "type": "integer",
+        "example": 400,
+        "description": "HTTP status code"
+      },
+      "success": {
+        "type": "boolean",
+        "example": false,
+        "description": "Indicates if the operation was unsuccessful"
+      }
+    }
+  }
+}

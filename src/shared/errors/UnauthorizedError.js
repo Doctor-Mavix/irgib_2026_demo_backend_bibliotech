@@ -8,19 +8,15 @@ const ERROR_SEVERITY = require('../constants/errorSeverity')
  * UnauthorizedError class for 401 errors.
  */
 module.exports = class UnauthorizedError extends ApiError {
-    constructor(
-        message = ERROR_MESSAGES.INVALID_LOGIN,
-        errors = [],
-        stack = ""
-    ) {
 
-        super(
-            message,
-            ERROR_CODES.INVALID_LOGIN,
-            STATUS_CODES.UNAUTHORIZED,
-            ERROR_SEVERITY.MEDIUM,
-            errors,
-            stack
-        );
-    }
+  constructor(message = ERROR_MESSAGES.INVALID_LOGIN, errors = [], stack = "") {
+    super(
+      message,
+      ERROR_CODES.INVALID_LOGIN,
+      STATUS_CODES.UNAUTHORIZED,
+      ERROR_SEVERITY.MEDIUM,
+      errors,
+      stack
+    );
+  }
 }

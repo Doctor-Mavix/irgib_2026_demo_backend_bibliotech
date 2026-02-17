@@ -1,0 +1,266 @@
+{
+  "Book": {
+    "type": "object",
+    "properties": {
+      "_id": {
+        "type": "string",
+        "example": "69948e19a4ede8b163225bd0",
+        "description": "Unique identifier for the book"
+      },
+      "createdAt": {
+        "type": "string",
+        "example": "2025-04-05T07:26:56.694Z",
+        "description": "Timestamp when the book was created"
+      },
+      "updatedAt": {
+        "type": "string",
+        "example": "2025-12-05T11:22:16.897Z",
+        "description": "Timestamp when the book was last updated"
+      },
+      "createdBy": {
+        "type": "string",
+        "example": "69948e19a4ede8b163225bd1",
+        "description": "CreatedBy of Book"
+      },
+      "updatedBy": {
+        "type": "string",
+        "example": "69948e19a4ede8b163225bd2",
+        "description": "UpdatedBy of Book"
+      },
+      "deletedBy": {
+        "type": "string",
+        "example": "69948e19a4ede8b163225bd3",
+        "description": "DeletedBy of Book"
+      },
+      "name": {
+        "type": "string",
+        "example": "Elbert.Grady73",
+        "description": "Name of Book"
+      },
+      "author": {
+        "type": "string",
+        "example": "Surculus termes territo coniecto porro aeneus tabula adulatio agnitio ager.",
+        "description": "Author of Book"
+      },
+      "isbn": {
+        "type": "string",
+        "example": 8997872120751221,
+        "description": "Isbn of Book"
+      },
+      "summary": {
+        "type": "string",
+        "example": "Soluta super similique tollo super cultellus synagoga patior.",
+        "description": "Summary of Book"
+      },
+      "publicationDate": {
+        "type": "string",
+        "example": "2025-04-14T00:02:31.444Z",
+        "description": "PublicationDate of Book"
+      },
+      "publishingHouse": {
+        "type": "string",
+        "example": "Aspicio vinitor carmen non abscido calcar tyrannus approbo cupiditate.",
+        "description": "PublishingHouse of Book"
+      },
+      "isAvailable": {
+        "type": "string",
+        "example": "",
+        "description": "IsAvailable of Book"
+      }
+    },
+    "required": []
+  },
+  "CreateBookPayload": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "example": "Leila.Streich95",
+        "description": "Name of Book"
+      },
+      "author": {
+        "type": "string",
+        "example": "Cedo xiphias aperiam laborum canonicus desolo officiis vado.",
+        "description": "Author of Book"
+      },
+      "isbn": {
+        "type": "string",
+        "example": 7395362577316618,
+        "description": "Isbn of Book"
+      },
+      "summary": {
+        "type": "string",
+        "example": "Avaritia soleo capio id spectaculum suscipio sui tonsor.",
+        "description": "Summary of Book"
+      },
+      "publicationDate": {
+        "type": "string",
+        "example": "2025-03-14T07:21:19.986Z",
+        "description": "PublicationDate of Book"
+      },
+      "publishingHouse": {
+        "type": "string",
+        "example": "Carpo canis texo bellum advoco constans suadeo.",
+        "description": "PublishingHouse of Book"
+      }
+    },
+    "required": []
+  },
+  "UpdateBookPayload": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "example": "Osborne_Hagenes",
+        "description": "Name of Book"
+      },
+      "author": {
+        "type": "string",
+        "example": "Pecco demergo quidem voluptate vero copia auctor vitae dedecor.",
+        "description": "Author of Book"
+      },
+      "isbn": {
+        "type": "string",
+        "example": 3625004488849282,
+        "description": "Isbn of Book"
+      },
+      "summary": {
+        "type": "string",
+        "example": "Vicissitudo adnuo consequatur spiculum curriculum vindico solium strenuus.",
+        "description": "Summary of Book"
+      },
+      "publicationDate": {
+        "type": "string",
+        "example": "2025-06-06T15:08:03.009Z",
+        "description": "PublicationDate of Book"
+      },
+      "publishingHouse": {
+        "type": "string",
+        "example": "Clarus ullus adinventitias somnus amissio concedo arceo.",
+        "description": "PublishingHouse of Book"
+      }
+    },
+    "required": []
+  },
+  "BookPaginationResponse": {
+    "type": "object",
+    "properties": {
+      "page": {
+        "type": "integer",
+        "example": 1,
+        "description": "Current page number"
+      },
+      "totalPages": {
+        "type": "integer",
+        "example": 10,
+        "description": "Total number of pages"
+      },
+      "totalItems": {
+        "type": "integer",
+        "example": 100,
+        "description": "Total number of items"
+      },
+      "perPage": {
+        "type": "integer",
+        "example": 10,
+        "description": "Items per page"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Book"
+        },
+        "description": "Array of results for the current page"
+      }
+    }
+  },
+  "CreateBookResponse": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/Book"
+      },
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the create operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "Book created successfully",
+        "description": "Creation success message"
+      }
+    }
+  },
+  "UpdateBookResponse": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/Book"
+      },
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the update operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "Book updated successfully",
+        "description": "Update success message"
+      }
+    }
+  },
+  "DeleteBookResponse": {
+    "type": "object",
+    "properties": {
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the delete operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "Book deleted successfully",
+        "description": "Deletion success message"
+      }
+    }
+  },
+  "FindBookResponse": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/Book"
+      },
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the find operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "Book retrieved successfully",
+        "description": "Retrieval success message"
+      }
+    }
+  },
+  "BookErrorResponse": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": "string",
+        "example": "An error occurred",
+        "description": "Error message"
+      },
+      "code": {
+        "type": "integer",
+        "example": 400,
+        "description": "HTTP status code"
+      },
+      "success": {
+        "type": "boolean",
+        "example": false,
+        "description": "Indicates if the operation was unsuccessful"
+      }
+    }
+  }
+}

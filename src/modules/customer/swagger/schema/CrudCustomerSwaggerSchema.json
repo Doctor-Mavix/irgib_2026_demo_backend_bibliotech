@@ -1,0 +1,206 @@
+{
+  "Customer": {
+    "type": "object",
+    "properties": {
+      "_id": {
+        "type": "string",
+        "example": "69948800c14121eefe13b2fe",
+        "description": "Unique identifier for the customer"
+      },
+      "createdAt": {
+        "type": "string",
+        "example": "2025-02-23T12:25:45.839Z",
+        "description": "Timestamp when the customer was created"
+      },
+      "updatedAt": {
+        "type": "string",
+        "example": "2025-04-16T19:39:41.575Z",
+        "description": "Timestamp when the customer was last updated"
+      },
+      "admin": {
+        "type": "string",
+        "example": "69948800c14121eefe13b2ff",
+        "description": "Admin of Customer"
+      },
+      "fullName": {
+        "type": "string",
+        "example": "Rogers_Effertz",
+        "description": "FullName of Customer"
+      },
+      "phoneNumber": {
+        "type": "string",
+        "example": "Claro turpis crux fugiat adhuc.",
+        "description": "PhoneNumber of Customer"
+      },
+      "signature": {
+        "type": "string",
+        "example": "Subnecto arbor curto capitulus vulgus tertius.",
+        "description": "Signature of Customer"
+      }
+    },
+    "required": []
+  },
+  "CreateCustomerPayload": {
+    "type": "object",
+    "properties": {
+      "fullName": {
+        "type": "string",
+        "example": "Delpha_Bahringer",
+        "description": "FullName of Customer"
+      },
+      "phoneNumber": {
+        "type": "string",
+        "example": "Cultura creo vestrum sublime.",
+        "description": "PhoneNumber of Customer"
+      },
+      "signature": {
+        "type": "string",
+        "example": "Defetiscor earum consectetur decet ciminatio ulterius.",
+        "description": "Signature of Customer"
+      }
+    },
+    "required": []
+  },
+  "UpdateCustomerPayload": {
+    "type": "object",
+    "properties": {
+      "fullName": {
+        "type": "string",
+        "example": "Fredy40",
+        "description": "FullName of Customer"
+      },
+      "phoneNumber": {
+        "type": "string",
+        "example": "Praesentium articulus tamdiu defendo non curtus.",
+        "description": "PhoneNumber of Customer"
+      },
+      "signature": {
+        "type": "string",
+        "example": "Infit bos debeo acidus.",
+        "description": "Signature of Customer"
+      }
+    },
+    "required": []
+  },
+  "CustomerPaginationResponse": {
+    "type": "object",
+    "properties": {
+      "page": {
+        "type": "integer",
+        "example": 1,
+        "description": "Current page number"
+      },
+      "totalPages": {
+        "type": "integer",
+        "example": 10,
+        "description": "Total number of pages"
+      },
+      "totalItems": {
+        "type": "integer",
+        "example": 100,
+        "description": "Total number of items"
+      },
+      "perPage": {
+        "type": "integer",
+        "example": 10,
+        "description": "Items per page"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Customer"
+        },
+        "description": "Array of results for the current page"
+      }
+    }
+  },
+  "CreateCustomerResponse": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/Customer"
+      },
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the create operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "Customer created successfully",
+        "description": "Creation success message"
+      }
+    }
+  },
+  "UpdateCustomerResponse": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/Customer"
+      },
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the update operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "Customer updated successfully",
+        "description": "Update success message"
+      }
+    }
+  },
+  "DeleteCustomerResponse": {
+    "type": "object",
+    "properties": {
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the delete operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "Customer deleted successfully",
+        "description": "Deletion success message"
+      }
+    }
+  },
+  "FindCustomerResponse": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/Customer"
+      },
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the find operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "Customer retrieved successfully",
+        "description": "Retrieval success message"
+      }
+    }
+  },
+  "CustomerErrorResponse": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": "string",
+        "example": "An error occurred",
+        "description": "Error message"
+      },
+      "code": {
+        "type": "integer",
+        "example": 400,
+        "description": "HTTP status code"
+      },
+      "success": {
+        "type": "boolean",
+        "example": false,
+        "description": "Indicates if the operation was unsuccessful"
+      }
+    }
+  }
+}

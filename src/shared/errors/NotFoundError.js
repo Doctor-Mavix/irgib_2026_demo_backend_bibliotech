@@ -8,20 +8,15 @@ const ERROR_SEVERITY = require('../constants/errorSeverity')
  * NotFoundError class for 404 errors.
  */
 module.exports = class NotFoundError extends ApiError {
-    constructor(
-        message = ERROR_MESSAGES.CAN_NOT_FIND('resource'),
-        errors = [],
-        stack = ""
-    ) {
 
-        super(
-            message,
-            ERROR_CODES.CAN_NOT_FIND,
-            STATUS_CODES.NOT_FOUND,
-            ERROR_SEVERITY.LOW,
-            errors,
-            stack
-        );
-
-    }
+  constructor(message = ERROR_MESSAGES.CAN_NOT_FIND("resource"), errors = [], stack = "") {
+    super(
+      message,
+      ERROR_CODES.CAN_NOT_FIND,
+      STATUS_CODES.NOT_FOUND,
+      ERROR_SEVERITY.LOW,
+      errors,
+      stack
+    );
+  }
 }
